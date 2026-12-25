@@ -19,3 +19,10 @@
 *.pem
 *.key
 /manifests/*_demos.json
+
+/runs-astra/
+/runs-efficiency/
+/data/decisions/
+/data/decision_study/
+/data/recovered/
+.pytest_cache/

@@ -1,0 +1,46 @@
+{
+  "stage": "developer diagnostic only, frozen authors",
+  "layouts": [
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218
+  ],
+  "collection": 0,
+  "protocol": "append a wrapper to private copies. Return None on the first two global support localization calls. Log whether the original detector returned a value. No other changes.",
+  "treatment_calls": [
+    1,
+    2
+  ],
+  "order": "alternate first version by layout within each task",
+  "selection": "two closed sessions with eight equal clean request streams and explicit changes in recovery paths, selected after the natural paired study",
+  "outcomes": [
+    "native_success",
+    "execution_clean",
+    "control_steps_including_failures",
+    "motion_request_identity",
+    "delivered_misses"
+  ],
+  "controls": "same program bytes without wrapper, previously tested on exactly the same 8 development initial states. Wall time is not a paired endpoint.",
+  "limitations": "Not a sensor distribution or a natural failure rate. Versions differ in several places. No author receives these measurements. No effect on official scores.",
+  "pairs": [
+    {
+      "tag": "A-M08-01",
+      "task": "click_mouse",
+      "detector": "find_pad",
+      "early": "cfe7ddd6313a3db9767ce4c6ed24018b212347d06dbba1b00fb549177a5e4b68",
+      "submitted": "85e7e1f30e8e0e7865507dba682cdc2530ec0562e2b32daff983ac4dc7c1a183"
+    },
+    {
+      "tag": "A-T08-01",
+      "task": "pinch_tongs",
+      "detector": "overview",
+      "early": "6738f8df8b78c17daa13159b43cfbbe0830dfd0b785bcc55a7a45f1af7703ef0",
+      "submitted": "d12952e2cbf4aec37a8b893f1acc66c8249ad0b0fd72f26dd44b42954919cdf9"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "research_phase": "Astra calibration",
+  "date": "2026-12-25",
+  "rax": "4b577aa2ba0039ad01707ede236be9913274180e",
+  "dex": "8d23b0fab23b17a58c4b55f3942e17013aaf8267",
+  "demo": "125df5c1019e97503929ef1a0ad8f90373436afa",
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.180.0",
+  "settings": {
+    "sim-gpu": 0,
+    "agent-cli": "codex",
+    "agent-effort": "xhigh",
+    "exploration-envs": 1,
+    "subagents": 0,
+    "observation-profile": "rgbd",
+    "task-rules": "public",
+    "demonstration-context": "terminal_state",
+    "expert-demonstrations": 0,
+    "external-perception": "off",
+    "episode-reviews": "off",
+    "agent-formal": "off",
+    "formal-episodes": 150,
+    "formal-workers": 4,
+    "formal-seed": 0,
+    "exploration-start-seed": 0
+  },
+  "pilot": {
+    "ipad8": [
+      "bimanual_unlock_ipad",
+      8
+    ],
+    "mouse8": [
+      "click_mouse",
+      8
+    ],
+    "bucket8": [
+      "pick_bucket",
+      8
+    ],
+    "tongs8": [
+      "pinch_tongs",
+      8
+    ],
+    "hammer8": [
+      "hammer_nail",
+      8
+    ]
+  },
+  "reserve_development": [
+    "hammer_nail",
+    "click_mouse",
+    "bimanual_assembly",
+    "bimanual_hanoi"
+  ],
+  "reserved_test": [
+    "fold_glasses",
+    "water_plant",
+    "bimanual_microwave_cook",
+    "bimanual_photograph"
+  ]
+}

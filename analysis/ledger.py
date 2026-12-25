@@ -119,6 +119,7 @@ def summarize(index,calls,episodes,attempts=None):
     if batch:status='evaluating'
     elif done:status='no_delivery' if report['responses'] else 'startup_failure'
     if batch.get('status')=='interrupted':status='interrupted'
+    if tag=='M08-01' and life.get('status')=='stopped' and read(index/'exit.json').get('code')==130:status='user_interrupted'
     if batch.get('status')=='completed' and (root/'formal-scores.json').exists():
         status='complete'
         from services.controller.supervisor import qualifying_rehearsal
@@ -158,7 +159,7 @@ def summarize(index,calls,episodes,attempts=None):
                 registered=sum(v.get('kind')!='agent_checkpoint' and 'workspace_path' in v for v in state.get('bundles',{}).values()),submitted=bool(submitted),frozen=bool(checkpoint),
                 submitted_sha=batch.get('sha256'),formal_status=batch.get('status'),formal_done=batch.get('completed_episodes',0),formal_steps=steps['formal'],
                 formal_errors=batch.get('error_count'),formal_wins=batch.get('success_count'),success_rate=success,
-                method=info.get('method','rax'),phase='P3' if info.get('trial_sha') else 'P2' if info.get('screen_sha') else 'P1',
+                method=info.get('method','rax'),phase=info.get('phase') or ('P3' if info.get('trial_sha') else 'P2' if info.get('screen_sha') else 'P1'),model=info['model'],cli=info['cli'],effort=conf.get('agent_effort'),
                 by_seed='/'.join(map(str,passed)) if success is not None else None,full_layout_audit=audited,
                 result_stage=status,unused=unused,manual_wins=manual_success,rehearsal_wins=sum(x['complete'] is True for x in rehearse),
                 closed_without_rehearsal=bool(unused==0 and not rehearse and not submitted and done and len(manual)==info['episodes']),

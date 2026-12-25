@@ -1,0 +1,18 @@
+{
+  "stage": "E1",
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.180.0",
+  "effort": "xhigh",
+  "sampling": "development only. Start after all eleven calibration allocations are closed. No inheritance.",
+  "allocations": [
+    ["E-I04-01","bimanual_unlock_ipad",4],
+    ["E-M02-01","click_mouse",2],
+    ["E-N08-01","bimanual_hanoi",8],
+    ["E-M04-01","click_mouse",4],
+    ["E-I02-01","bimanual_unlock_ipad",2],
+    ["E-M04-02","click_mouse",4],
+    ["E-I02-02","bimanual_unlock_ipad",2],
+    ["E-I04-02","bimanual_unlock_ipad",4],
+    ["E-M02-02","click_mouse",2]
+  ]
+}

@@ -1,0 +1,13 @@
+tag,version,kind,sha,time_basis,submitted,elapsed_s,responses,uncached,output_tokens,reasoning_output_tokens,interactive,rehearsal,steps,posthoc_completed,posthoc_wins
+A-B08-01,1,registered,f3b272334a0aea39dba56f23ed8214978929d9f06f1022eb7bde2da15ec485f0,digest_visible,True,674.085,64,100713,18579,2380,3,0,2253,8,8
+A-H08-01,1,observed,20840212a17f6527a1d6ec852090e4cbf1832bfa781ffa27d2bbfed723a59442,passive_snapshot,False,780.703,79,103602,20091,3184,3,0,1437,8,8
+A-H08-01,2,registered,f760ca6d8af2d620bcefdfde011f317410690e1d2299ddae227c0d264f497e86,digest_visible,True,945.23,90,120186,25888,3665,3,0,1966,8,8
+A-I08-01,1,reconstruction,4e247cacd87e228cff911b1b3893cd1b80e6f5e6638603acd20a050eb27c9075,inferred_by_mcp,False,564.234,41,86208,15766,2835,2,0,819,8,0
+A-I08-01,2,reconstruction,976092bfd2c7a4b3d08b21be3a3069cc75eb57e21af485700ab20e6242bafcf3,inferred_by_mcp,False,625.054,47,94318,17106,3146,2,0,983,8,0
+A-I08-01,3,registered,5e34edb82ee5110641b8c107df73b83a52c1c0b27ba9331617f85d62c5e96979,digest_visible,False,990.0,79,118870,24968,5095,3,0,2435,8,6
+A-I08-01,4,registered,333c70033364140767ec1bac625467b15ce8dcb3f57eedd2f5e7fe1124c96f83,digest_visible,True,1428.131,104,139482,31033,6939,4,2,5086,8,8
+A-I08-02,1,registered,f7efb1cf13fec272aaaf3187f40fbda1e8e45293967a8e8e8d359c7d3b865a7d,digest_visible,True,566.339,56,86944,15810,2912,3,0,1655,8,8
+A-M08-01,1,reconstruction,cfe7ddd6313a3db9767ce4c6ed24018b212347d06dbba1b00fb549177a5e4b68,inferred_by_mcp,False,499.384,41,72104,12864,1799,2,0,1322,8,8
+A-M08-01,2,registered,85e7e1f30e8e0e7865507dba682cdc2530ec0562e2b32daff983ac4dc7c1a183,digest_visible,True,658.097,53,86662,17365,2508,3,0,2092,8,8
+A-T08-01,1,observed,6738f8df8b78c17daa13159b43cfbbe0830dfd0b785bcc55a7a45f1af7703ef0,passive_snapshot,False,601.094,56,90386,16081,2628,2,0,1242,8,8
+A-T08-01,2,registered,d12952e2cbf4aec37a8b893f1acc66c8249ad0b0fd72f26dd44b42954919cdf9,digest_visible,True,691.191,64,99416,18277,2928,3,0,2093,8,8

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-25",
+  "stage": "development only, fresh author for every row",
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.180.0",
+  "allocations": [
+    ["ipad8", "A-I08-01", 8, "xhigh"],
+    ["mouse8", "A-M08-01", 8, "xhigh"],
+    ["bucket8", "A-B08-01", 8, "xhigh"],
+    ["tongs8", "A-T08-01", 8, "xhigh"],
+    ["hammer8", "A-H08-01", 8, "xhigh"],
+    ["ipad8", "A-I08-02", 8, "xhigh"],
+    ["mouse8", "A-M08-02", 8, "xhigh"],
+    ["bucket8", "A-B16-01", 16, "xhigh"],
+    ["tongs8", "A-T16-01", 16, "xhigh"],
+    ["bucket8", "A-B08-X01", 8, "max"],
+    ["tongs8", "A-T08-X01", 8, "max"]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "tag": "A-I08-01",
+  "benchmark": "bimanual_unlock_ipad",
+  "study": "posthoc_only",
+  "collection": 0,
+  "layouts": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "ordered_hashes": [
+    "5e34edb82ee5110641b8c107df73b83a52c1c0b27ba9331617f85d62c5e96979",
+    "333c70033364140767ec1bac625467b15ce8dcb3f57eedd2f5e7fe1124c96f83"
+  ],
+  "design": "Exploratory replication after 8 pilot pairs. Fixed 24 new paired layouts. Alternate first version. No interim selection. No agent exposure.",
+  "endpoint": "native success of submitted minus first eligible bundle, same initial state, report all discordances and exact paired test, require 24 clean pairs",
+  "secondary": "first approach stall and actual motion requests"
+}
