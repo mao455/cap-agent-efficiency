@@ -1,0 +1,8 @@
+tag,budget,charged,recorded,complete_accounting,rehearsals,first_rehearsal,remaining,first_rehearsal_success,distinct_rehearsed,eligible_versions,revised_and_retested,submitted,delivery,output_from_first_rehearsal,uncached_from_first_rehearsal
+B02-01,2,2,2,True,1,2,0,False,1,1,False,True,0.0,5211,15026
+B04-01,4,4,4,True,1,4,0,False,1,1,False,True,0.0,4386,20719
+H04-01,4,4,4,True,1,4,0,False,1,1,False,True,0.0,2488,8313
+I02-01,2,2,2,True,0,,,,0,0,False,False,0,,
+I04-01,4,4,4,True,1,4,0,False,1,0,False,False,0,4059,8151
+M02-01,2,2,2,True,1,2,0,False,1,1,False,True,0.0,3603,10340
+T04-02,4,4,4,True,1,4,0,False,1,1,False,True,0.0,2294,9151

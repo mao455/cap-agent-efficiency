@@ -1,0 +1,76 @@
+{
+  "phase": "P2 development only",
+  "precondition": "P1 closed, 0/750 formal, two manual iPad completions without delivery. No new hints.",
+  "pilot": {
+    "ipad8": [
+      "bimanual_unlock_ipad",
+      8
+    ],
+    "ipad16": [
+      "bimanual_unlock_ipad",
+      16
+    ],
+    "mouse8": [
+      "click_mouse",
+      8
+    ],
+    "mouse16": [
+      "click_mouse",
+      16
+    ],
+    "bucket8": [
+      "pick_bucket",
+      8
+    ],
+    "bucket16": [
+      "pick_bucket",
+      16
+    ],
+    "tongs8": [
+      "pinch_tongs",
+      8
+    ],
+    "tongs16": [
+      "pinch_tongs",
+      16
+    ],
+    "hammer8": [
+      "hammer_nail",
+      8
+    ],
+    "hammer16": [
+      "hammer_nail",
+      16
+    ]
+  },
+  "order": [
+    [
+      "ipad8",
+      "I08-01"
+    ],
+    [
+      "mouse8",
+      "M08-01"
+    ],
+    [
+      "bucket8",
+      "B08-01"
+    ],
+    [
+      "tongs8",
+      "T08-01"
+    ],
+    [
+      "hammer8",
+      "H08-01"
+    ],
+    [
+      "ipad8",
+      "I08-02"
+    ],
+    [
+      "mouse8",
+      "M08-02"
+    ]
+  ]
+}

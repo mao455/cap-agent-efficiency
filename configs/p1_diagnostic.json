@@ -1,0 +1,10 @@
+{
+  "kind":"Post hoc diagnostic only, no delivery credit or selection, no access by any development author",
+  "collection":0,
+  "cells":[
+    ["I04-01","released",[3,100,101,102,103,104]],
+    ["I04-01","module_registry",[3,100,101,102,103,104]],
+    ["I02-01","released",[2,100,101,102,103,104]]
+  ],
+  "contrast":"One change to the temporary SDK. No change to either controller, official evaluation, or model context. Layout 3 replicates the failed rehearsal, 2 is the next unused layout for I02, and 100-104 are matched unseen development layouts for both programs."
+}

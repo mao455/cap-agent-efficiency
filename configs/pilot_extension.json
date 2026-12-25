@@ -1,0 +1,23 @@
+{
+  "purpose": "After observing I02-01 consuming the last slot before rehearsal. Check end-to-end feasibility at lower physical difficulty, and at a larger budget. All outcomes retained. Engineering and development only.",
+  "phase": "P1b",
+  "settings_from": "pilot.json",
+  "pilot": {
+    "mouse2": [
+      "click_mouse",
+      2
+    ],
+    "hammer4": [
+      "hammer_nail",
+      4
+    ],
+    "ipad4": [
+      "bimanual_unlock_ipad",
+      4
+    ],
+    "hanoi4": [
+      "bimanual_hanoi",
+      4
+    ]
+  }
+}

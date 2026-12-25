@@ -1,0 +1,8 @@
+tag,budget,mode_order,planned_before_first,remaining_at_detail,manual_confirmed_at_detail,detail_before_slot3,decision_slots,decision_mode,decision_manual_success_before,slots_at_first_register,cadence_before_first_plan,rehearsal_rejected,rehearsal_slot,qualified,submitted
+B02-01,2,IR,True,1,False,,,,,1,False,False,2,True,True
+B04-01,4,IIIR,True,1,False,False,2,interactive,False,1,False,False,4,True,True
+T04-02,4,IIIR,True,1,False,False,2,interactive,False,1,False,False,4,True,True
+M02-01,2,IR,True,1,False,,,,,1,False,False,2,True,True
+H04-01,4,IIIR,True,1,False,False,2,interactive,False,1,False,False,4,True,True
+I02-01,2,II,True,0,True,,1,interactive,False,0,False,True,,False,False
+I04-01,4,IIIR,True,1,True,False,2,interactive,False,1,False,False,4,False,False

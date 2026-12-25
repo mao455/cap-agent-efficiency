@@ -1,0 +1,51 @@
+{
+  "research_phase": "P1",
+  "date": "2026-12-25",
+  "rax": "4b577aa2ba0039ad01707ede236be9913274180e",
+  "dex": "8d23b0fab23b17a58c4b55f3942e17013aaf8267",
+  "demo": "125df5c1019e97503929ef1a0ad8f90373436afa",
+  "model": "gpt-5.6-sol",
+  "cli": "codex-cli 0.162.1",
+  "settings": {
+    "sim-gpu": 0,
+    "agent-cli": "codex",
+    "agent-effort": "xhigh",
+    "exploration-envs": 1,
+    "subagents": 0,
+    "observation-profile": "rgbd",
+    "task-rules": "public",
+    "demonstration-context": "terminal_state",
+    "expert-demonstrations": 0,
+    "external-perception": "off",
+    "episode-reviews": "off",
+    "agent-formal": "off",
+    "formal-episodes": 150,
+    "formal-workers": 4,
+    "formal-seed": 0,
+    "exploration-start-seed": 0
+  },
+  "pilot": {
+    "bucket2": [
+      "pick_bucket",
+      2
+    ],
+    "ipad2": [
+      "bimanual_unlock_ipad",
+      2
+    ],
+    "tongs4": [
+      "pinch_tongs",
+      4
+    ],
+    "bucket4": [
+      "pick_bucket",
+      4
+    ]
+  },
+  "reserve_development": [
+    "hammer_nail",
+    "click_mouse",
+    "bimanual_hanoi"
+  ],
+  "reserved_test": []
+}

@@ -1,0 +1,31 @@
+diff --git a/harness/agent_host.py b/harness/agent_host.py
+index 6da289b..17531c9 100644
+--- a/harness/agent_host.py
++++ b/harness/agent_host.py
+@@ -72,7 +72,7 @@ def host_secrets():
+ def reexposed_paths():
+     """Readable inside hidden directories: the Python environments in the runtime (the agent's
+     Python among them) and Codex's own install, which Codex runs inside its sandbox."""
+-    return [path.resolve() for path in (PROJECT/RUNTIME/ENVS, HOME/CODEX_INSTALL) if _exists(path)]
++    return [path.resolve() for path in (PROJECT/RUNTIME/ENVS/'host', HOME/CODEX_INSTALL) if _exists(path)]
+ 
+ 
+ def _exists(path):
+@@ -92,7 +92,16 @@ def hidden_paths(root, *, carved=False, kept=()):
+     carved: for a sandbox (Codex's) that cannot make a path readable again inside a hidden one,
+     a hidden directory holding a reexposed_paths() entry, or one of ``kept`` (the session's
+     reference data), is replaced by its other entries."""
+-    paths = [*repositories(), Path(root).resolve().parent, SOCKETS,
++    # Isolate the other projects and research materials outside RAX as well.
++    # The CLI already hides the repository, simulation checkout and session tree.
++    extra = []
++    if PROJECT.parent.name == "upstream" and PROJECT.parents[1].name == "cap_round3":
++        lab = PROJECT.parents[1]
++        extra = [p for p in lab.parent.iterdir() if p != lab and not p.is_symlink()]
++        extra += [p for p in lab.iterdir() if p.name != "runtime" and not p.is_symlink()]
++        extra += [p for p in (lab/"runtime").iterdir() if p.name not in ("rax", "codex162") and not p.is_symlink()]
++        extra.append((PROJECT/RUNTIME/ENVS/"dexjoco").resolve())
++    paths = [*repositories(), Path(root).resolve().parent, *extra, SOCKETS,
+              *(link.resolve() for link in sorted(PROJECT.iterdir()) if link.is_symlink())]
+     # Resolved (a sandbox mounts over real paths, not links), existing, outermost only.
+     resolved = [*dict.fromkeys(path.resolve() for path in (*paths, *HOST_SOCKETS, *host_secrets())
