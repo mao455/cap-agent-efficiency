@@ -2,7 +2,7 @@
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 import csv
 import hashlib
 import json
@@ -54,16 +54,27 @@ def check():
     versions = read("versions")
     marks = by(read("milestones"), "tag")
     tags = [r["tag"] for r in runs]
-    assert tags == [r[1] for r in plan["allocations"][:6]] and len(set(tags)) == 6
+    e1 = spec("efficiency")
+    assert (e1["model"], e1["cli"]) == (cfg["model"], cfg["cli"])
+    allocation = [(t, cfg["pilot"][k][0], n, effort, "Astra")
+                  for k, t, n, effort in plan["allocations"]]
+    allocation += [(t, task, n, e1["effort"], e1["stage"])
+                   for t, task, n in e1["allocations"][:1]]
+    assert tags == [x[0] for x in allocation] and len(set(tags)) == 12
+    events = by(read("events"), "tag", "ordinal")
+    assert len(events) == len(runs) + numbers(runs, "n")
+    confirmations = by(read("confirmations"), "tag")
+    assert set(confirmations) == set(marks)
+    earliest = {}
     for table in (calls, episodes, versions):
         assert set(tags) == {r["tag"] for r in table}
     assert set(marks) == {(t,) for t in tags}
-    shares = []
-    for session, (label, tag, cap, effort) in zip(runs, plan["allocations"][:6], strict=True):
-        assert session["task"] == cfg["pilot"][label][0] and session["task"] not in cfg["reserved_test"]
+    shares = {}
+    for session, (tag, task, cap, effort, phase) in zip(runs, allocation, strict=True):
+        assert session["task"] == task and session["task"] not in cfg["reserved_test"]
         assert session["model"] == cfg["model"] and session["cli"] == cfg["cli"]
-        assert session["effort"] == effort == "xhigh" and session["phase"] == "Astra"
-        assert int(session["n"]) == int(session["budget_charged"]) == cap == 8
+        assert session["effort"] == effort and session["phase"] == phase
+        assert int(session["n"]) == int(session["budget_charged"]) == cap
         assert session["frozen"] == session["submitted"] == "True"
         assert session["formal_errors"] == session["formal_infrastructure_errors"] == session["auxiliary_calls"] == "0"
         usage = [r for r in calls if r["tag"] == tag]
@@ -85,7 +96,7 @@ def check():
                 key = "manual_wins" if mode == "interactive" else "rehearsal_wins"
                 assert sum(r["complete"]=="True" for r in subset) == int(session[key])
         dev = [r for r in eps if r["collection"] == "0"]
-        assert len(eps) == 158 and [int(r["layout"]) for r in dev] == list(range(cap))
+        assert len(eps) == 150 + cap and [int(r["layout"]) for r in dev] == list(range(cap))
         assert dev[0]["mode"] == "interactive" and dev[0]["complete"] == "True"
         formal = [r for r in eps if r["mode"] == "formal"]
         assert sorted(int(r["layout"]) for r in formal) == list(range(150))
@@ -104,23 +115,94 @@ def check():
         m = marks[tag,]
         assert int(m["output_at_first_win"]) + int(m["later_output"]) == int(m["output_at_submission"]) <= int(session["output_tokens"])
         assert int(m["later_steps"]) + int(dev[0]["steps"]) == numbers(dev,"steps")
-        shares.append(int(m["later_output"]) / int(m["output_at_submission"]))
+        shares[tag] = int(m["later_output"]) / int(m["output_at_submission"])
+        # Match each timestamp to a prefix of the metering stream. Never sum prefixes.
+        def prefix(point):
+            n = int(point["responses"])
+            assert 0 <= n <= len(usage)
+            for field in ("output_tokens", "reasoning_output_tokens"):
+                assert int(point[field]) == numbers(usage[:n], field)
+            uncached = numbers(usage[:n], "input_tokens") - numbers(usage[:n], "cached_input_tokens")
+            assert uncached == int(point["uncached"])
+
+        registered = {r["sha"] for r in vs if r["kind"] == "registered"}
+        for v in vs:
+            prefix(v)
+        timeline = [events[tag, str(i)] for i in range(1, cap + 2)]
+        feasible = []
+        for i, (event, ep) in enumerate(zip(timeline[:-1], dev, strict=True)):
+            prefix(event)
+            assert event["event"] == ep["mode"] + "_end"
+            assert event["task_complete"] == ep["complete"]
+            assert int(event["steps"]) == numbers(dev[:i+1], "steps")
+            assert int(event["interactive"]) + int(event["rehearsal"]) == i+1
+            if ep["mode"] == "rehearsal":
+                assert event["sha"] in registered
+                if event["qualifying"] == "True":
+                    feasible.append(event["sha"])
+            else:
+                assert not event["sha"] and event["qualifying"] == "False"
+        end = timeline[-1]
+        prefix(end)
+        assert end["event"] == "submitted" and end["sha"] in feasible
+        assert end["sha"] == submitted["sha"] and int(end["steps"]) == numbers(dev,"steps")
+        assert timeline[0]["output_tokens"] == m["output_at_first_win"]
+        assert end["output_tokens"] == m["output_at_submission"]
+        assert int(end["uncached"]) - int(timeline[0]["uncached"]) == int(m["later_uncached"])
+        earliest[tag] = feasible[0]
+        evidence = confirmations[tag,]
+        if evidence["first_sha"]:
+            assert evidence["first_sha"] in feasible
+            assert 0 <= int(evidence["extra_output"]) <= int(end["output_tokens"])
+        else:
+            assert not any(v for k,v in evidence.items() if k != "tag")
         print(tag, wins, "development steps", numbers(dev, "steps"), "output", session["output_tokens"])
-    print("Formal", numbers(runs, "formal_wins"), "/", numbers(runs, "formal_done"))
-    for k in ("responses","input_tokens","cached_input_tokens","uncached_input_tokens","output_tokens",
-              "reasoning_output_tokens","interactive_steps","rehearsal_steps","formal_steps"):
-        print(k,numbers(runs,k))
-    print("Median output share after first success", format(median(shares),".1%"))
+    for phase in ("Astra", "E1"):
+        group = [r for r in runs if r["phase"] == phase]
+        total = numbers(group,"formal_wins"), numbers(group,"formal_done")
+        assert total == ((1647,1650) if phase == "Astra" else (150,150))
+        print(phase, "formal", *total, "median share", format(median(shares[r["tag"]] for r in group),".2%"))
+        for k in ("responses","input_tokens","cached_input_tokens","uncached_input_tokens","output_tokens",
+                  "reasoning_output_tokens","interactive_steps","rehearsal_steps","formal_steps"):
+            print(k,numbers(group,k))
+        for n,effort in sorted({(int(r["n"]),r["effort"]) for r in group}):
+            g = [r for r in group if int(r["n"])==n and r["effort"]==effort]
+            print(phase,n,effort,len(g),"sessions",numbers(g,"formal_wins"),"/",numbers(g,"formal_done"),
+                  "output",numbers(g,"output_tokens"),"steps",numbers(g,"interactive_steps")+numbers(g,"rehearsal_steps"))
+    short, = [r for r in runs if r["phase"] == "E1"]
+    ref = [r for r in runs if r["task"] == short["task"] and r["n"] == "8" and r["effort"] == short["effort"]]
+    assert len(ref)==2
+    for keys in [("interactive_steps","rehearsal_steps"), ("output_tokens",), ("uncached_input_tokens",)]:
+        def measure(r):
+            return sum(int(r[k]) for k in keys)
+        print("Unlock", keys, "4 vs 8", format(measure(short)/mean(map(measure,ref))-1, "+.1%"))
+    version_idx = by(versions, "tag","sha")
+    matching = by(read("source_timing"), "tag","sha")
+    assert len(matching)==11
+    for key, point in matching.items():
+        v = version_idx[key]
+        assert v["kind"]=="registered" and point["receipt_output"]==v["output_tokens"]
+        assert int(point["receipt_output"])-int(point["source_output"])==int(point["output_tokens"])
+        assert int(point["receipt_steps"])-int(point["source_steps"])==int(point["steps"])
+        assert abs(float(point["receipt_elapsed_s"])-float(point["source_elapsed_s"])-float(point["wall_s"])) < .0011
+    print("Median output between matching source and receipt",median(int(x["output_tokens"]) for x in matching.values()))
+    print("Explicit confirmations",sum(bool(r["first_sha"]) for r in confirmations.values()))
     layouts = spec("retrospective")["layouts"]
     trials = by(read("replays"),"tag","sha","layout")
-    assert len(trials) == 12*8 and len(by(versions,"tag","sha")) == 12
+    assert len(trials) == 19*8 and len(version_idx) == 21
+    print("Replays", len(trials), "trials,", len(version_idx), "indexed versions")
     for v in versions:
+        if v["posthoc_completed"] == "0":
+            assert v["kind"] == "observed" and not v["posthoc_wins"]
+            continue
         panel = [trials[v["tag"],v["sha"],str(i)] for i in layouts]
         assert len(panel) == int(v["posthoc_completed"]) == 8
         assert sum(map(passed,panel)) == int(v["posthoc_wins"])
         assert all(r["motion_sha"] for r in panel)
+        if v["submitted"] == "True":
+            assert int(v["posthoc_wins"])==8
     for tag in tags:
-        order = [r["sha"] for r in versions if r["tag"]==tag]
+        order = [r["sha"] for r in versions if r["tag"]==tag and r["posthoc_completed"]=="8"]
         for a,b in zip(order,order[1:]):
             same = sum(trials[tag,a,str(i)]["motion_sha"] == trials[tag,b,str(i)]["motion_sha"] for i in layouts)
             print("Same motion",tag,a[:8],b[:8],same,"/ 8")
@@ -128,6 +210,25 @@ def check():
     assert set(layouts).isdisjoint(extra["layouts"])
     x = by(read("extension"),"tag","sha","layout")
     assert len(x) == 48
+    coverage = by(read("coverage"),"panel","tag","k")
+    assert len(coverage) == (len(tags)+1)*6
+    for name, subset, layout_ids, members in [
+            ("initial",trials,layouts,tags), ("extension",x,extra["layouts"],[extra["tag"]])]:
+        for tag in members:
+            h = earliest[tag]
+            n = len(layout_ids)
+            panel = [subset[tag,h,str(i)] for i in layout_ids]
+            w = sum(map(passed,panel))
+            for k in (1,2,3,4,5,8):
+                row = coverage[name,tag,str(k)]
+                assert row["sha"] == h and (int(row["n"]),int(row["wins"])) == (n,w)
+                assert int(row["subsets"])==math.comb(n,k) and int(row["all_success_subsets"])==math.comb(w,k)
+                assert math.isclose(float(row["expected_steps_no_early_stop"]), k*numbers(panel,"steps")/n)
+                if w<n:
+                    assert math.isclose(float(row["miss_if_panel_has_failure"]), math.comb(w,k)/math.comb(n,k))
+                    assert math.isclose(float(row["miss_given_first_pass"]), math.comb(w-1,k-1)/math.comb(n-1,k-1))
+                else:
+                    assert not row["miss_if_panel_has_failure"] and not row["miss_given_first_pass"]
     pairs = [tuple(passed(x[extra["tag"],h,str(i)]) for h in extra["ordered_hashes"]) for i in extra["layouts"]]
     c = Counter(pairs)
     g,l = c[0,1],c[1,0]
